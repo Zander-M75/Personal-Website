@@ -3,6 +3,18 @@ import { motion, useInView } from 'framer-motion';
 
 const projectsData = [
   {
+    id: 17,
+    title: 'Department of Sports Suffering™',
+    category: ['data', 'web'],
+    description: 'My largest project to date: a New York sports media brand that ranks the most painful and euphoric games in NY sports history. Custom win-probability models across four leagues score every game, and a bot posts Claude-written recaps to X after each one.',
+    tags: ['Python', 'Polars', 'Next.js', 'TypeScript', 'Claude API', 'X API', 'GitHub Actions'],
+    image: '/images/projects/dept-of-suffering.png',
+    links: [
+      { label: 'Live Site', href: 'https://deptofsuffering.com/', type: 'primary' },
+      { label: 'X', href: 'https://x.com/DeptOfSuffering' },
+    ],
+  },
+  {
     id: 13,
     title: 'GSE: Group Chat Stock Exchange™',
     category: 'web',
@@ -26,17 +38,17 @@ const projectsData = [
       { label: 'View Site', href: 'https://sports-trading-blog-site.vercel.app/', type: 'primary' },
     ],
   },
-  {
-    id: 16,
-    title: 'Jets Suffering Index',
-    category: 'data',
-    description: 'Ranks almost 30 years of Jets losses by how much each one hurt, using win-probability swings and how much was riding on the game. A Python pipeline built on nflverse play-by-play data scores every loss, Claude writes the game recaps, and the site updates after every game, because the pain never stops either.',
-    tags: ['Python', 'polars', 'nflverse', 'Claude API', 'Next.js', 'Tailwind', 'GitHub Actions'],
-    image: '/images/projects/jets-suffering-index.png',
-    links: [
-      { label: 'Live Site', href: 'https://jets-suffering-index.vercel.app/', type: 'primary' },
-    ],
-  },
+  // {
+  //   id: 16,
+  //   title: 'Jets Suffering Index',
+  //   category: 'data',
+  //   description: 'Ranks almost 30 years of Jets losses by how much each one hurt, using win-probability swings and how much was riding on the game. A Python pipeline built on nflverse play-by-play data scores every loss, Claude writes the game recaps, and the site updates after every game, because the pain never stops either.',
+  //   tags: ['Python', 'polars', 'nflverse', 'Claude API', 'Next.js', 'Tailwind', 'GitHub Actions'],
+  //   image: '/images/projects/jets-suffering-index.png',
+  //   links: [
+  //     { label: 'Live Site', href: 'https://jets-suffering-index.vercel.app/', type: 'primary' },
+  //   ],
+  // },
   {
     id: 14,
     title: 'Parlay Autopsy',
@@ -209,7 +221,7 @@ export const Projects = () => {
 
   const filteredProjects = projectsData.filter((project) => {
     if (activeFilter === 'All') return true;
-    return project.category === activeFilter.toLowerCase();
+    return [].concat(project.category).includes(activeFilter.toLowerCase());
   });
 
   return (
